@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Time Series Forecasting</title>
+
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container {
+            background: #ffffff;
+            width: 420px;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        label {
+            font-weight: 600;
+            color: #444;
+            display: block;
+            margin-top: 12px;
+        }
+
+        input[type="number"] {
+            width: 100%;
+            padding: 8px 10px;
+            margin-top: 5px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            outline: none;
+        }
+
+        input[type="number"]:focus {
+            border-color: #667eea;
+        }
+
+        .btn {
+            width: 100%;
+            margin-top: 20px;
+            padding: 10px;
+            background: #667eea;
+            border: none;
+            color: #fff;
+            font-size: 16px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background: #5a67d8;
+        }
+
+        .result {
+            margin-top: 20px;
+            padding: 12px;
+            background: #f3f4f6;
+            border-left: 5px solid #667eea;
+            font-size: 16px;
+            color: #333;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>Time Series Forecasting</h1>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <label>Block Reward</label>
+        <input type="number" step="any" name="block_reward" required>
+
+        <label>Price 1</label>
+        <input type="number" step="any" name="Price1" required>
+
+        <label>Price 2</label>
+        <input type="number" step="any" name="Price2" required>
+
+        <label>Price 3</label>
+        <input type="number" step="any" name="Price3" required>
+
+        <label>Price 4</label>
+        <input type="number" step="any" name="Price4" required>
+
+        <label>Price 5</label>
+        <input type="number" step="any" name="Price5" required>
+
+        <label>Price 6</label>
+        <input type="number" step="any" name="Price6" required>
+
+        <label>Price 7</label>
+        <input type="number" step="any" name="Price7" required>
+
+        <button type="submit" class="btn">Predict</button>
+    </form>
+
+    {% if prediction %}
+        <div class="result">
+            <strong>Predicted Value:</strong> {{ prediction }}
+        </div>
+    {% endif %}
+</div>
+
+</body>
+</html>
